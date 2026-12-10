@@ -1,6 +1,6 @@
 # 프로젝트 컨텍스트 — Jho-Yonsei.github.io (3D Gaussian 프로필 아바타)
 
-작성일: 2026-10-02, 최종 갱신: 2026-10-05. 이전 Claude Code 대화에서 한 작업과 결정을 다음 대화에서 그대로 이어가기 위한 정리입니다.
+작성일: 2026-10-02, 최종 갱신: 2026-12-09. 이전 Claude Code 대화에서 한 작업과 결정을 다음 대화에서 그대로 이어가기 위한 정리입니다.
 Claude Code는 이 파일을 세션 시작 시 자동으로 읽습니다. 이 파일은 `_config.yml`의 `exclude`에 들어 있어 사이트에 배포되지 않습니다.
 
 ## 1. 사이트 개요와 작업 방식
@@ -84,7 +84,7 @@ Claude Code는 이 파일을 세션 시작 시 자동으로 읽습니다. 이 �
 - 이유: `_config.yml`의 `url`이 배포 도메인이라 로컬에서 `_site/`를 띄워도 CSS/JS를 배포 사이트에서 가져와
   바뀐 스타일이 로컬에서 보이지 않았다. 배포 사이트에서는 동일 출처라 결과가 같다.
 
-### 2-4. 홈 링크와 사이드바 CV (2026-10-05)
+### 2-4. 홈 링크와 사이드바 CV (2026-10-05, 사이드바 CV는 2026-12-09에 제거 → 2-7 참고)
 
 - `_pages/about.md`의 "contact me"와 "CV" 링크가 `{{ base_path }}/contacts.html`, `{{base_path}}/files/CV.pdf`(배포 도메인 절대 URL)라
   로컬 `_site/`에서 클릭하면 배포 사이트로 나갔다. `{{ '/contacts/' | relative_url }}`, `{{ '/files/CV.pdf' | relative_url }}`로 바꿨다.
@@ -124,7 +124,45 @@ Claude Code는 이 파일을 세션 시작 시 자동으로 읽습니다. 이 �
 - 사이드바 Email(mailto)은 `_config.yml` `author.email`이며 `2015142131@yonsei.ac.kr` → `jungho.lee_v@navercorp.com`으로 바꿨다.
   git 작성자 이메일(`git config user.email`)은 이전 커밋과의 일관성을 위해 yonsei 주소 그대로다.
 
-### 2-7. 기타
+### 2-7. 2026-12-09 작업 (미커밋, 작업 트리와 `_site/`에만 있음)
+
+- 홈(`_pages/about.md`): "Before joining NAVER AI Lab ~" 문장 삭제, 둘째 문단을 CV의 Research Interests 문장으로 교체.
+- News: [Dec. 2026] 두 줄 추가(위: Seoul World Model 2·Seoul Drive Model arXiv 공개, 각각 프로젝트 페이지 링크 / 아래: AAAI 2027 accept).
+  최신 연도(지금은 2026) 항목만 보이고 나머지는 `<div class="news-older" id="news-older" markdown="1">` 안에 넣어 "Show earlier news" 버튼
+  (`#news-toggle`, about.md 하단 인라인 스크립트, 스타일은 `_sass/_page.scss`의 `.news-list`/`.news-older`/`.news-toggle`)으로 펼친다.
+  연도 구분은 수동: 해가 바뀌면 지난해 줄들을 그 div 안으로 옮긴다. JS가 없으면 버튼 없이 전부 보인다.
+- CV: 사용자가 루트에 둔 새 `CV.pdf`(105 KB)를 `files/CV.pdf`로 옮겨 교체. 상단 메뉴 Contacts 옆에 CV(`_data/navigation.yml`, `/files/CV.pdf`) 추가.
+  사이드바 Google Scholar 아래 CV는 사용자 요청으로 제거(`_config.yml`의 `author.cv`와 `_includes/author-profile.html`의 `{% if author.cv %}` 블록 삭제).
+- Publications: `## 2027` 추가. 순서는 SCALE(AAAI 2027), Seoul Drive Model, Seoul World Model 2, MapSembler, DensiTok(2026에서 이동),
+  OTT-Vid, What is the Event and When does it Happen?. 미게재 논문은 `*Under Review*`로 표기(사용자 지정). 링크는 CV와 각 프로젝트/arXiv 페이지에서 확인한 것.
+  SCALE은 2026-12-10에 paper(arXiv 2612.14392)와 code(`https://github.com/cjchoe-kr/SCALE/`) 링크를 추가했다. project page(`https://cjchoe-kr.github.io/SCALE`)와
+  code 저장소는 그날 기준 둘 다 404(공개 예정이라고 사용자가 알려줌). arXiv 제목은 "…in Geometric Foundation-Model SLAM", 사이트는 CV 표기대로 "…in GFM SLAM".
+- 페이지 폭: Seoul World Model 2 저자 줄이 끝에서 줄바꿈되지 않도록 `_sass/_variables.scss`에 `$container-max-width: 1360px`를 추가하고
+  masthead·nav·`#main`·footer의 `max-width: $x-large`(1280px)를 이 변수로 바꿨다. 브레이크포인트 `$x-large` 자체는 1280px 그대로 둘 것
+  (올리면 그 사이 폭에서 컨테이너가 925px로 줄어든다). 창 폭 1300px 이상에서 Publications에 줄바꿈되는 저자 줄이 없다(가장 긴 줄 901px, 가용 947px).
+- 이날 세션 시작 시 이 폴더는 `5095c54`에 2026-10-02 시점의 작업 트리가 남아 있는 상태였다(배포본보다 2커밋 뒤, 잘린 3D 자산).
+  `git restore --source=origin/main --worktree`로 소스를 배포본(`a9a6507`)에 맞춘 뒤 위 변경을 얹었다. 로컬 브랜치는 옮기지 않았으므로
+  커밋 전에 `git reset origin/main`(작업 트리 유지)이 필요하다. 또 이 시점 이 Mac에는 git 작성자 설정과 `gh`가 없고 `.git/hooks`에 LFS 훅 네 개가 다시 있다
+  (git-lfs 미설치라 pre-push가 푸시를 막는다 → 1절의 이전 해결 방법 참고). `profile3d_handoff/` 폴더도 이 Mac에는 없다.
+
+### 2-8. 불필요 파일 정리 (2026-12-09, 미커밋)
+
+- 사용자 요청으로 사이트 구성·빌드에 필요 없는 파일을 저장소 밖 `../site_backup/`(같은 상대 경로 유지, 약 35 MB)로 **옮겼다**(삭제 아님).
+  이 문서의 다른 절에서 언급하는 `handoff/`, `handoff.tar.gz`, `scripts/`, `serve.rb`, `_pages/cv.md`, `_talks/Thesis.pdf`,
+  `assets/profile-3d/profile_512.png`, `images/profile.png`, `images/profile_old*.JPG` 등은 이제 저장소가 아니라 그 백업 폴더에 있다.
+- 옮긴 것: 테마 샘플·이전 주인(sewplay) 콘텐츠 페이지(`_pages`의 cv, markdown, non-menu-page, projects, talks, teaching, portfolio, terms, talkmap,
+  각종 archive), `_posts`·`_drafts`·`_portfolio`·`_publications`·`_talks`·`_teaching`, `markdown_generator/`, `talkmap*`, 루트의 README/CHANGELOG/CONTRIBUTING,
+  `package.json`, `_config.dev.yml`, `_data/authors.yml`·`_data/comments/`, 어디서도 참조하지 않는 레이아웃 3개(archive-taxonomy, splash, talk)와
+  include 8개(archive-single-cv, archive-single-talk-cv, archive-single-talk, feature_row, gallery, group-by-array, paginator.html, toc),
+  샘플·미사용 이미지, `assets/js`의 `_main.js`·`plugins/`·`vendor/`·`collapse.js`(main.min.js의 원본 소스, 빌드에는 안 쓰임), `assets/css`의 collapse.css·academicons.min.css,
+  `assets/fonts/fa-regular-400.*`, 프로젝트 페이지 안의 `.ipynb_checkpoints`·`__pycache__`.
+- 남긴 페이지: `_pages`의 about, publications, experience, contacts, 404, sitemap(푸터가 링크). `LICENSE`(테마 MIT 고지), `Gemfile*`, `_config.yml`, `CLAUDE.md`도 유지.
+  `_config.yml`의 collections/defaults 설정은 손대지 않았다(해당 폴더가 없어도 빌드에 문제없음).
+  프로젝트 페이지 폴더(CoCoGaussian 등)는 JS가 파일명을 조합해 불러오는 자산이 있어(예: SwiftVGGT의 `${sceneId}_droid_slam.glb`) 위 캐시 폴더 외에는 건드리지 않았다.
+- 검증: 정리 전후 `_site/`의 index, publications, experience, contacts, 404, 리다이렉트 페이지, main.css, JS, 3D 자산, PDF가 바이트 단위로 동일.
+  달라진 것은 sitemap 페이지·sitemap.xml·feed.xml·redirects.json(샘플 항목이 빠짐)뿐이고, `/cv/`, `/projects/`, `/talks/` 등 샘플 URL은 이제 없다.
+
+### 2-9. 기타
 
 - `_config.yml` `exclude`에 `handoff`, `handoff.tar.gz`, `profile3d_handoff`, `CLAUDE.md`. `.gitignore`에 `handoff/`, `handoff.tar.gz`, `profile3d_handoff/`.
   (제외하지 않으면 Jekyll이 handoff 폴더의 자산 사본 10 MB를 `_site/`에 복사한다.)

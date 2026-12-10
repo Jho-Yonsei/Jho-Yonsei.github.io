@@ -116,6 +116,9 @@ $medium-wide                : 900px !default;
 $large                      : 925px !default;
 $x-large                    : 1280px !default;
 
+/* widest the centered layout (masthead, main, footer) gets on screens past $x-large */
+$container-max-width        : 1360px !default;
+
 /*
    Grid
    ========================================================================== */

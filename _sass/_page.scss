@@ -12,7 +12,7 @@
   animation-delay: 0.35s;
 
   @include breakpoint($x-large) {
-    max-width: $x-large;
+    max-width: $container-max-width;
   }
 }
 
@@ -53,6 +53,56 @@
   .news-date {
     font-family: "Roboto Mono", $monospace;
     font-weight: 400;
+  }
+
+  /* News: only the current year's items are listed; the rest sit in .news-older behind the toggle button */
+  .news-list {
+    margin-bottom: 0;
+  }
+
+  .news-older > ul {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  .news-toggle {
+    display: inline-flex;
+    align-items: center;
+    margin: 0.9em 0 0;
+    padding: 0.35em 1em;
+    color: $gray;
+    font-family: $sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+    background: transparent;
+    border: 1px solid $border-color;
+    border-radius: 999px;
+    cursor: pointer;
+
+    &[hidden] {
+      display: none;
+    }
+
+    &::after {
+      content: "";
+      width: 0.45em;
+      height: 0.45em;
+      margin: -0.25em 0 0 0.6em;
+      border-right: 1.5px solid currentColor;
+      border-bottom: 1.5px solid currentColor;
+      transform: rotate(45deg);
+    }
+
+    &[aria-expanded="true"]::after {
+      margin-top: 0.25em;
+      transform: rotate(-135deg);
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: $text-color;
+      border-color: $light-gray;
+    }
   }
 
   h2 {
@@ -139,7 +189,7 @@
       padding-right: 1em;
 
       @include breakpoint($x-large) {
-        max-width: $x-large;
+        max-width: $container-max-width;
       }
     }
 

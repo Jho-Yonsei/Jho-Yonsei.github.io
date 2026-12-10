@@ -16,4 +16,7 @@ main:
   #   url: /talks/
 
   - title: "Contacts"
-    url: /contacts/    
+    url: /contacts/
+
+  - title: "CV"
+    url: /files/CV.pdf

@@ -32,7 +32,7 @@
     padding: 0 1em 2em;
 
     @include breakpoint($x-large) {
-      max-width: $x-large;
+      max-width: $container-max-width;
     }
   }
 

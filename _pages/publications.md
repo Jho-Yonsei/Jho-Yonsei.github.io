@@ -17,12 +17,41 @@ author_profile: true
 You can also find my articles on my [Google Scholar](https://scholar.google.com/citations?user=NAj3cTcAAAAJ&hl) profile
 
 ***
-## 2026
-- DensiTok: Making Feed-forward 3D Gaussian Splatting See More Views Than It Is Given  
-  <small>Minhyeok Lee*, <strong style="color:#1E293B">Jungho Lee*</strong>, Minseok Kang, Heeseung Choi, Ig-Jae Kim, Sangyoun Lee</small>  
-  <small>Submitted to *International Conference on Learning Representations (ICLR), 2027*</small>  
-  <small>[[paper]()][[project page](https://hydragon.co.kr/DensiTok/)][[code]()]</small>  
+## 2027
+- SCALE: Correcting Scale Drift with Contamination-Agnostic Loop Closure in GFM SLAM  
+  <small>Chungjae Choe, <strong style="color:#1E293B">Jungho Lee</strong>, Seokjun Lee, NakMyoung Sung, Changick Kim</small>  
+  <small>*The Association for the Advancement of Artificial Intelligence (AAAI), 2027*</small>  
+  <small>[[paper](https://arxiv.org/abs/2612.14392)][[project page](https://cjchoe-kr.github.io/SCALE)][[code](https://github.com/cjchoe-kr/SCALE/)]</small>
 
+- Seoul Drive Model: Turning Real-World Streets into Programmable Driving Worlds  
+  <small>Hyunwook Choi*, <strong style="color:#1E293B">Jungho Lee*</strong>, Hyunsung Kim, Dahyun Chung, Geon Yeong Park, Seungryong Kim, Jin-Hwa Kim, Dongyoon Han, Sangdoo Yun</small>  
+  <small>*Under Review*</small>  
+  <small>[[paper](https://arxiv.org/abs/2612.11222)][[project page](https://seoul-drive-model.github.io/)][[code](https://github.com/naver-ai/seoul-drive-model)]</small>
+
+- Seoul World Model 2: Agentic Simulation of a Real City from Ground to Sky  
+  <small>Geon Yeong Park, Gayoung Lee, <strong style="color:#1E293B">Jungho Lee</strong>, Minhyeok Heo, Minkyung Kwon, Hyunwook Choi, Junho Kim, Jong Chul Ye, Sujung Kim, Jin-Hwa Kim</small>  
+  <small>*Under Review*</small>  
+  <small>[[paper](https://arxiv.org/abs/2612.05086)][[project page](https://seoul-world-model-2.github.io/)][[code](https://github.com/naver-ai/seoul-world-model-2)]</small>
+
+- MapSembler: Merging Monocular 3D Maps from Uncoordinated Robots  
+  <small>Chungjae Choe, <strong style="color:#1E293B">Jungho Lee</strong>, Seokjun Lee, Sungwook Jung, NakMyoung Sung, Changick Kim</small>  
+  <small>*Under Review*</small>
+
+- DensiTok: Making Feed-Forward 3D Gaussian Splatting See More Views Than It Is Given  
+  <small>Minhyeok Lee*, <strong style="color:#1E293B">Jungho Lee*</strong>, Minseok Kang, Heeseung Choi, Ig-Jae Kim, Sangyoun Lee</small>  
+  <small>*Under Review*</small>  
+  <small>[[paper](https://arxiv.org/abs/2610.07958)][[project page](https://hydragon.co.kr/DensiTok/)][[code](https://github.com/Hydragon516/DensiTok)]</small>
+
+- OTT-Vid: Optimal Transport Temporal Token Compression for Video Large Language Models  
+  <small>Minseok Kang, Minhyeok Lee, <strong style="color:#1E293B">Jungho Lee</strong>, Minjung Kim, Donghyeong Kim, Dayeon Lee, Heeseung Choi, Ig-Jae Kim, Sangyoun Lee</small>  
+  <small>*Under Review*</small>  
+  <small>[[paper](https://arxiv.org/abs/2605.11803)][[code](https://github.com/minseokii/OTT-Vid)]</small>
+
+- What is the Event and When does it Happen?  
+  <small>Inseok Jeon, Suhwan Cho, Seunghoon Lee, <strong style="color:#1E293B">Jungho Lee</strong>, Sangyoun Lee</small>  
+  <small>*Under Review*</small>
+
+## 2026
 - Revisiting Weakly-Supervised Video Scene Graph Generation via Pair Affinity Learning  
   <small>Minseok Kang, Minhyeok Lee, Minjung Kim, <strong style="color:#1E293B">Jungho Lee</strong>, Donghyeong Kim, Sungmin Woo, Inseok Jeon, Sangyoun Lee</small>  
   <small>*European Conference on Computer Vision (ECCV), 2026*</small>  
