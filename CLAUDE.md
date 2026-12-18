@@ -1,6 +1,6 @@
 # 프로젝트 컨텍스트 — Jho-Yonsei.github.io (3D Gaussian 프로필 아바타)
 
-작성일: 2026-10-02, 최종 갱신: 2026-12-09. 이전 Claude Code 대화에서 한 작업과 결정을 다음 대화에서 그대로 이어가기 위한 정리입니다.
+작성일: 2026-10-02, 최종 갱신: 2026-12-18. 이전 Claude Code 대화에서 한 작업과 결정을 다음 대화에서 그대로 이어가기 위한 정리입니다.
 Claude Code는 이 파일을 세션 시작 시 자동으로 읽습니다. 이 파일은 `_config.yml`의 `exclude`에 들어 있어 사이트에 배포되지 않습니다.
 
 ## 1. 사이트 개요와 작업 방식
@@ -162,7 +162,46 @@ Claude Code는 이 파일을 세션 시작 시 자동으로 읽습니다. 이 �
 - 검증: 정리 전후 `_site/`의 index, publications, experience, contacts, 404, 리다이렉트 페이지, main.css, JS, 3D 자산, PDF가 바이트 단위로 동일.
   달라진 것은 sitemap 페이지·sitemap.xml·feed.xml·redirects.json(샘플 항목이 빠짐)뿐이고, `/cv/`, `/projects/`, `/talks/` 등 샘플 URL은 이제 없다.
 
-### 2-9. 기타
+### 2-9. ICLR 2027 반영과 News 표기 규칙 (2026-12-18)
+
+- 2-7·2-8의 작업은 `963cba3`으로 커밋되어 있다(이 절 작업 전 `git status` clean).
+- CV 원본은 저장소 밖 `../../CV_new/CV.tex`(pdflatex, `/Library/TeX/texbin`). DensiTok과 "What is the Event and When does it Happen?"(모델 이름 M-R1)이
+  ICLR 2027에 accept되어 Preprints에서 Conference Proceedings 맨 위(`[C16]`, `[C15]`)로 옮기고 Preprints 번호를 P1~P6으로 다시 매겼다.
+  컴파일한 `CV.pdf`를 `files/CV.pdf`로 복사했다. PDF 렌더링 확인은 `gs -sDEVICE=png16m`(poppler 없음).
+- Publications `## 2027`: 두 논문을 맨 위로 올리고 venue를 `*International Conference on Learning Representations (ICLR), 2027*`로 바꿨다.
+  순서는 DensiTok, What is the Event…, SCALE, Seoul Drive Model, Seoul World Model 2, MapSembler, OTT-Vid.
+  What is the Event…에는 `[[paper](https://openreview.net/forum?id=pPyZ9BOUBW)]`를 달았다(사용자가 준 링크. OpenReview는 봇 확인 때문에 curl로 내용 확인 불가).
+- News 표기 규칙(사용자 지정): "One paper/Two papers" 대신 **모델 이름**을 쓰고 링크를 단다. 형식은 `X was accepted to VENUE!`, `X and Y were accepted to VENUE!`.
+  링크는 CV의 링크(프로젝트 페이지가 있으면 그것, 없으면 arXiv)를 쓰고, 제목에 모델 이름이 없으면 논문에서 확인한다.
+  확인한 이름: PAWS(ECCV 2026, 프로젝트 페이지·저장소), ESC-Net(CVPR 2025 Oral), FFF-VDI(AAAI 2025), GSA-Net(CVPR 2024, 논문 본문), HD-GCN·STC-Net(ICCV 2023).
+  CVPR 2026 줄은 `MoRGS and SwiftVGGT (Findings) were accepted to CVPR 2026!`.
+
+### 2-10. 링크 색 (2026-12-18)
+
+- 사용자가 본문 하이퍼링크 색(`$info-color` `#52adc8`, 연한 청록)이 별로라고 해서 `_sass/_variables.scss`의 `$link-color`를 `#3f5aa9`(차분한 인디고 블루)로 바꿨다.
+  `$info-color`(notice·버튼용)는 그대로. 후보로 같이 렌더링해 본 색: 딥 틸 `#1f7a72`, 테라코타 `#b0533a`, 슬레이트 `#2f4a6d`, 바이올렛 `#5b4bb5`(방문한 링크처럼 보여 제외).
+- 밑줄: 사용자 요청으로 본문 링크의 밑줄을 없앴다(처음엔 얇고 연한 밑줄을 넣었다가 같은 날 제거). `_sass/_mixins.scss`의 `content-link` mixin을
+  `.page__content a`, `.archive a`가 include하며, 평소 `text-decoration: none`, hover 때만 글자색 `$link-color-hover` + 1px 밑줄(offset 0.2em).
+  색만 바꾸려면 `$link-color` 한 줄이면 된다.
+- 굵기: 사용자 요청("살짝 더 bold, 너무 심하지 않게")으로 같은 mixin에 `font-weight: 500`(Avenir Next Medium). 600은 제목·저자 이름 강조와 같은 굵기라 피했다.
+  Medium 굵기가 없는 글꼴(Windows의 Segoe UI 등)에서는 보통 굵기로 보인다.
+- 스타일시트를 바꾼 뒤 미리보기는 **새 포트**로 띄울 것(같은 포트면 4절의 휴리스틱 캐시 때문에 브라우저가 이전 `main.css`를 쓴다). 이날은 4000 → 4001 → 4002.
+
+### 2-11. OpenReview 팔레트 (2026-12-18)
+
+- 사용자가 "임시로 한 번 해보는 것"이라며 배경·글자·링크 색을 OpenReview처럼 바꿔 보자고 했고, 배경만 되돌린 뒤 그 상태로 커밋·푸시를 지시했다.
+  2-9~2-11은 2026-12-18에 한 커밋으로 묶었다. 이 Mac에는 GitHub 자격 증명이 없었다(키체인 항목·SSH 키 없음) → `brew install gh` 후 사용자가
+  `gh auth login`을 해야 푸시된다(1절과 같은 방식). `.git/hooks`의 LFS 훅(pre-push)은 git-lfs 없이는 푸시를 막으므로 훅은 지우지 않고
+  `git push --no-verify origin main`을 쓴다(LFS로 추적되는 파일 없음).
+- OpenReview 값은 openreview-web 저장소의 `styles/utils/_constants.scss`·`styles/global.scss`에서 확인: 배경 `#fffdfa`, 링크 `#3e6775`(hover `#3f6978`),
+  제목 `#2c3a4a`, 본문 글자는 Bootstrap 3 기본 `#333`.
+- `_sass/_variables.scss`: `$body-color`·`$background-color` `#fff` → `#fffdfa`, `$text-color` `$dark-gray` → `#333`, `$link-color` `#3f5aa9` → `#3e6775`
+  (주석에 이전 값 기록. 되돌리려면 이 세 값만 복원). 제목 색은 따로 지정하지 않아 본문과 같은 `#333`. hover는 사이트 기존 방식(25% 어둡게 + 밑줄) 유지.
+- 손대지 않은 것: 푸터 배경(`$lighter-gray`, 차가운 회색이라 크림색 배경과 살짝 어긋남), 상단 메뉴·사이드바 링크 색, 3D 뷰어의 로딩용 사진(흰 배경).
+- 같은 날 사용자가 **배경색만 원래대로** 되돌리라고 해서 `$body-color`·`$background-color`는 다시 `#fff`. 글자 `#333`과 링크 `#3e6775`는 유지 중.
+- 미리보기 포트는 4003 → 4004 → 4005.
+
+### 2-12. 기타
 
 - `_config.yml` `exclude`에 `handoff`, `handoff.tar.gz`, `profile3d_handoff`, `CLAUDE.md`. `.gitignore`에 `handoff/`, `handoff.tar.gz`, `profile3d_handoff/`.
   (제외하지 않으면 Jekyll이 handoff 폴더의 자산 사본 10 MB를 `_site/`에 복사한다.)
@@ -176,6 +215,7 @@ Claude Code는 이 파일을 세션 시작 시 자동으로 읽습니다. 이 �
 
 - Homebrew `ruby@3.3`(3.3.12). 2026-10-02에 설치했다고 기록했지만 2026-10-05 세션 시작 시점에는 없어서(`brew list`에 ruby 없음)
   `brew install ruby@3.3`로 다시 설치했다. brew가 `/opt/homebrew/bin/ruby`, `gem`, `bundle`에 자동으로 링크했고 기존 PATH에서 바로 잡힌다.
+  2026-12-18 세션에서도 또 없어서 같은 방법으로 다시 설치했다(3.3.14, 이어서 아래 bundler·`bundle install`까지).
   Homebrew의 `ruby` 포뮬러는 Ruby 4.0이라 Jekyll 3.10이 로드되지 않는다(`logger` 등이 기본 gem에서 빠짐). 설치하지 말 것.
 - `gem install bundler -v 2.5.9`(Gemfile.lock의 BUNDLED WITH) 후 `bundle _2.5.9_ install` 완료(github-pages 232, jekyll 3.10.0, 99 gems).
   Gemfile과 Gemfile.lock은 바뀌지 않았다. 세션 시작 시 `bundle exec jekyll build`가 안 되면 이 두 단계를 다시 하면 된다.

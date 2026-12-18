@@ -18,6 +18,16 @@ You can also find my articles on my [Google Scholar](https://scholar.google.com/
 
 ***
 ## 2027
+- DensiTok: Making Feed-Forward 3D Gaussian Splatting See More Views Than It Is Given  
+  <small>Minhyeok Lee*, <strong style="color:#1E293B">Jungho Lee*</strong>, Minseok Kang, Heeseung Choi, Ig-Jae Kim, Sangyoun Lee</small>  
+  <small>*International Conference on Learning Representations (ICLR), 2027*</small>  
+  <small>[[paper](https://arxiv.org/abs/2610.07958)][[project page](https://hydragon.co.kr/DensiTok/)][[code](https://github.com/Hydragon516/DensiTok)]</small>
+
+- What is the Event and When does it Happen?  
+  <small>Inseok Jeon, Suhwan Cho, Seunghoon Lee, <strong style="color:#1E293B">Jungho Lee</strong>, Sangyoun Lee</small>  
+  <small>*International Conference on Learning Representations (ICLR), 2027*</small>  
+  <small>[[paper](https://openreview.net/forum?id=pPyZ9BOUBW)]</small>
+
 - SCALE: Correcting Scale Drift with Contamination-Agnostic Loop Closure in GFM SLAM  
   <small>Chungjae Choe, <strong style="color:#1E293B">Jungho Lee</strong>, Seokjun Lee, NakMyoung Sung, Changick Kim</small>  
   <small>*The Association for the Advancement of Artificial Intelligence (AAAI), 2027*</small>  
@@ -37,19 +47,10 @@ You can also find my articles on my [Google Scholar](https://scholar.google.com/
   <small>Chungjae Choe, <strong style="color:#1E293B">Jungho Lee</strong>, Seokjun Lee, Sungwook Jung, NakMyoung Sung, Changick Kim</small>  
   <small>*Under Review*</small>
 
-- DensiTok: Making Feed-Forward 3D Gaussian Splatting See More Views Than It Is Given  
-  <small>Minhyeok Lee*, <strong style="color:#1E293B">Jungho Lee*</strong>, Minseok Kang, Heeseung Choi, Ig-Jae Kim, Sangyoun Lee</small>  
-  <small>*Under Review*</small>  
-  <small>[[paper](https://arxiv.org/abs/2610.07958)][[project page](https://hydragon.co.kr/DensiTok/)][[code](https://github.com/Hydragon516/DensiTok)]</small>
-
 - OTT-Vid: Optimal Transport Temporal Token Compression for Video Large Language Models  
   <small>Minseok Kang, Minhyeok Lee, <strong style="color:#1E293B">Jungho Lee</strong>, Minjung Kim, Donghyeong Kim, Dayeon Lee, Heeseung Choi, Ig-Jae Kim, Sangyoun Lee</small>  
   <small>*Under Review*</small>  
   <small>[[paper](https://arxiv.org/abs/2605.11803)][[code](https://github.com/minseokii/OTT-Vid)]</small>
-
-- What is the Event and When does it Happen?  
-  <small>Inseok Jeon, Suhwan Cho, Seunghoon Lee, <strong style="color:#1E293B">Jungho Lee</strong>, Sangyoun Lee</small>  
-  <small>*Under Review*</small>
 
 ## 2026
 - Revisiting Weakly-Supervised Video Scene Graph Generation via Pair Affinity Learning  

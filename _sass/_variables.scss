@@ -53,11 +53,13 @@ $darker-gray                : mix(#000, $gray, 60%);
 $light-gray                 : mix(#fff, $gray, 50%);
 $lighter-gray               : mix(#fff, $gray, 90%);
 
+/* TRIAL (2026-12-18): text and link colours follow OpenReview's palette.
+   To go back: text $dark-gray, link #3f5aa9. The background stays white. */
 $body-color                 : #fff;
 $background-color           : #fff;
 $code-background-color      : #f6f1e9;
 $code-background-color-dark : $light-gray;
-$text-color                 : $dark-gray;
+$text-color                 : #333;    // OpenReview body text, Bootstrap 3 default (was $dark-gray)
 $border-color               : $lighter-gray;
 
 $primary-color              : #7a8288;
@@ -90,7 +92,7 @@ $xing-color                 : #006567;
 
 
 /* links */
-$link-color                 : $info-color;
+$link-color                 : #3e6775; // OpenReview $mediumBlue (was #3f5aa9)
 $link-color-hover           : mix(#000, $link-color, 25%);
 $link-color-visited         : mix(#fff, $link-color, 25%);
 $masthead-link-color        : $primary-color;
